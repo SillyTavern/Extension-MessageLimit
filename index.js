@@ -38,7 +38,8 @@ globalThis.MessageLimit_interceptGeneration = function (chat, _contextSize, _abo
     if (type === 'quiet' && !settings.quietPrompts) {
         return;
     }
-    while (chat.length > settings.limit) {
+    const limit = (type !== 'continue' || context.chatCompletionSettings.continue_prefill) ? settings.limit : (settings.limit + 1);
+    while (chat.length > limit) {
         chat.shift();
     }
 };
